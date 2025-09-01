@@ -1,0 +1,34 @@
+{
+  "name": "vibe-coding-dungeon",
+  "version": "2.0.0",
+  "description": "Pixel art dungeon crawler game with MimicBoss",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint src/",
+    "format": "prettier --write src/"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.1.0",
+    "@testing-library/jest-dom": "^6.4.5",
+    "@vitest/ui": "^2.0.5",
+    "eslint": "^9.7.0",
+    "jsdom": "^24.1.0",
+    "prettier": "^3.3.3",
+    "vite": "^5.3.5",
+    "vitest": "^2.0.5"
+  },
+  "keywords": [
+    "game",
+    "canvas",
+    "javascript",
+    "pixel-art"
+  ],
+  "author": "",
+  "license": "MIT"
+}

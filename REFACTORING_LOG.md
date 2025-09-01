@@ -63,11 +63,14 @@ Vibe Coding Dungeon-restructure/
 #### ✅ 完成項目
 - [x] 建立專案備份 (09:04:27)
 - [x] 創建重構日誌
-- [ ] 建立新資料夾結構
-- [ ] 設置 Git 分支
+- [x] 初始化 Git repository
+- [x] 建立 refactoring-v2 分支
+- [x] 設置 NPM 和測試框架 (vitest)
+- [x] 建立新資料夾結構
+- [x] 創建路徑映射表
 
 #### 🔄 進行中
-- 準備 TDD 測試環境
+- 準備第一個 TDD 測試案例
 
 #### 📝 筆記
 - 備份已創建於 `backups/2025-09-01_09-04-27/`
