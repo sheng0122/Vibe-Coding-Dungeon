@@ -3,7 +3,7 @@
 ## 重構資訊
 - **開始日期**: 2025-09-01
 - **計劃版本**: v2.0
-- **TDD原則**: ✅ 啟用
+- **策略調整**: 直接重構 + 手動測試（不使用 TDD）
 - **備份位置**: `backups/2025-09-01_09-04-27/`
 
 ---
@@ -25,8 +25,8 @@ Vibe Coding Dungeon-restructure/
 │   ├── Source/Scripts/
 │   └── Web/ (3 HTML files)
 ├── js/ (9 JavaScript modules)
-│   ├── gameEngine.js (7KB) ⚠️ DUPLICATE
-│   ├── game-engine.js (13KB) ⚠️ DUPLICATE
+│   ├── gameEngine.js (7KB, 208 lines) ⚠️ DUPLICATE
+│   ├── game-engine.js (13KB, 430 lines) ⚠️ DUPLICATE
 │   ├── boss-ai.js (32KB) ⚠️ OVERLAP with mimicBoss.js
 │   ├── mimicBoss.js (14KB) ⚠️ OVERLAP with boss-ai.js
 │   ├── main.js (12KB)
@@ -69,82 +69,61 @@ Vibe Coding Dungeon-restructure/
 - [x] 建立新資料夾結構
 - [x] 創建路徑映射表
 
-#### 🔄 進行中
-- 準備第一個 TDD 測試案例
+#### 🔄 進行中 [09:30]
+- 分析 GameEngine 重複問題
+
+##### GameEngine 比較分析
+| 特性 | gameEngine.js (208行) | game-engine.js (430行) |
+|------|------------------------|------------------------|
+| 大小 | 7KB | 13KB |
+| 功能 | 基礎遊戲循環 | 完整引擎+相機系統 |
+| 特色 | - 簡單直接<br>- 全螢幕支援<br>- 禮盒系統整合 | - 相機震動<br>- FPS 追蹤<br>- Sprite 載入系統<br>- 程序化圖形 |
+| 渲染 | 基礎 Canvas | 進階渲染+特效 |
+| 輸入 | 基本鍵盤處理 | 完整輸入管理 |
+| 使用處 | 可能是早期版本 | 主要使用版本 |
+
+**結論**: `game-engine.js` 功能更完整，應該作為基礎，但需要整合 `gameEngine.js` 的禮盒系統和全螢幕功能。
 
 #### 📝 筆記
 - 備份已創建於 `backups/2025-09-01_09-04-27/`
-- 需要先確認是否有 Git repository
+- Git repository 已初始化
+- 決定不使用 TDD，改為直接重構 + 手動測試
 
 ---
 
-## 測試規劃 (TDD)
+## 重構策略調整
 
-### 測試框架設置
-```bash
-# 待安裝
-npm init -y
-npm install --save-dev vitest @vitest/ui jsdom
-npm install --save-dev @testing-library/dom @testing-library/jest-dom
-```
+### 新方法：實用重構法
+1. **保持可運行** - 每步都確保遊戲能運行
+2. **逐步遷移** - 一次處理一個問題
+3. **手動驗證** - 開瀏覽器測試功能
+4. **快速迭代** - 小步快跑
 
-### 測試結構
-```
-tests/
-├── unit/
-│   ├── core/
-│   │   ├── engine.test.js
-│   │   └── renderer.test.js
-│   ├── entities/
-│   │   ├── player.test.js
-│   │   └── mimic-boss.test.js
-│   └── systems/
-│       ├── combat.test.js
-│       └── particles.test.js
-├── integration/
-│   └── game-flow.test.js
-└── e2e/
-    └── gameplay.test.js
-```
-
----
-
-## 重構原則提醒
-
-1. **TDD 流程**
-   - 🔴 Red: 寫失敗的測試
-   - 🟢 Green: 寫最少的程式碼通過測試
-   - 🔵 Refactor: 重構程式碼
-
-2. **每次變更前**
-   - 檢查 `architecture-design.md`
-   - 檢查 `code-analysis.md`
-   - 更新此日誌
-
-3. **版本控制**
-   - 每個重要步驟後 commit
-   - 使用描述性的 commit 訊息
-   - 保持可回滾性
+### 優先順序調整
+1. 🔴 解決 GameEngine 重複 (進行中)
+2. 🔴 解決 MimicBoss 重複
+3. 🔴 拆分 index.html
+4. 🟡 整理資料夾結構
+5. 🟢 優化和清理
 
 ---
 
 ## 待辦事項隊列
 
 ### 立即 (P0)
-- [ ] 初始化 Git repository (如果沒有)
-- [ ] 建立 refactoring-v2 分支
-- [ ] 設置基本測試環境
-- [ ] 建立新資料夾結構
-
-### 短期 (P1)
-- [ ] 解決 GameEngine 重複
+- [🔄] 合併 GameEngine 實作
 - [ ] 解決 MimicBoss 重複
 - [ ] 拆分 index.html
 
+### 短期 (P1)
+- [ ] 遷移資源到新結構
+- [ ] 建立模組系統
+- [ ] 清理未使用檔案
+
 ### 長期 (P2)
-- [ ] ES6 模組化
 - [ ] 加入 Vite
 - [ ] 效能優化
+- [ ] 文檔更新
 
 ---
 
@@ -153,8 +132,8 @@ tests/
 | 風險 | 狀態 | 緩解措施 |
 |------|------|----------|
 | 資料遺失 | ✅ 已緩解 | 備份已創建 |
-| 破壞功能 | ⚠️ 監控中 | TDD + 分支策略 |
-| 路徑錯誤 | 🔄 準備中 | 將創建映射表 |
+| 破壞功能 | ⚠️ 監控中 | 手動測試每步 |
+| 路徑錯誤 | 🔄 準備中 | 路徑映射表已建 |
 
 ---
 
@@ -162,3 +141,5 @@ tests/
 
 - `[09:04:27]` 重構開始，備份創建
 - `[09:05:00]` 重構日誌初始化
+- `[09:20:00]` 決定改用直接重構方式（不用 TDD）
+- `[09:30:00]` 開始分析 GameEngine 差異
