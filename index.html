@@ -913,21 +913,35 @@
             }
 
             .control-btn {
-                opacity: 0.8;
-                width: 45px;
-                height: 45px;
-                font-size: 18px;
-                background: rgba(139, 105, 20, 0.6);
+                opacity: 0.85;
+                width: 65px !important;
+                height: 65px !important;
+                font-size: 24px !important;
+                background: rgba(139, 105, 20, 0.7);
+                border-width: 3px !important;
             }
 
             .control-btn.btn-attack {
-                width: 55px;
-                height: 55px;
-                font-size: 24px;
+                width: 85px !important;
+                height: 85px !important;
+                font-size: 38px !important;
             }
 
             .control-btn:active {
-                opacity: 0.9;
+                opacity: 1;
+                transform: scale(0.92) !important;
+            }
+
+            .control-btn.btn-up:active {
+                transform: translateX(-50%) scale(0.92) !important;
+            }
+
+            .control-btn.btn-left:active {
+                transform: translateY(-50%) scale(0.92) !important;
+            }
+
+            .control-btn.btn-right:active {
+                transform: translateY(-50%) scale(0.92) !important;
             }
         }
         
