@@ -74,6 +74,19 @@ export class GiftBox {
         // 凍結遊戲
         this.game.paused = true;
 
+        // 檢測是否為手機橫向模式
+        const isMobileLandscape = window.innerWidth <= 1024 &&
+                                  window.innerHeight <= 768 &&
+                                  window.matchMedia('(orientation: landscape)').matches;
+
+        // 根據螢幕模式調整大小
+        const iconSize = isMobileLandscape ? 150 : 200;
+        const glowSize = isMobileLandscape ? 180 : 280;
+        const containerSize = isMobileLandscape ? 180 : 250;
+        const padding = isMobileLandscape ? '20px' : '40px';
+        const titleSize = isMobileLandscape ? '16px' : '24px';
+        const descSize = isMobileLandscape ? '10px' : '14px';
+
         // 創建效果顯示層
         const effectDiv = document.createElement('div');
         effectDiv.style.position = 'fixed';
@@ -83,17 +96,19 @@ export class GiftBox {
         effectDiv.style.zIndex = '5000';
         effectDiv.style.background = 'rgba(0, 0, 0, 0.9)';
         effectDiv.style.border = `3px solid ${effect.color}`;
-        effectDiv.style.padding = '40px';
+        effectDiv.style.padding = padding;
         effectDiv.style.borderRadius = '10px';
         effectDiv.style.textAlign = 'center';
         effectDiv.style.fontFamily = '"Press Start 2P", cursive';
         effectDiv.style.animation = 'fadeIn 0.5s';
+        effectDiv.style.maxWidth = isMobileLandscape ? '70vw' : 'auto';
+        effectDiv.style.maxHeight = isMobileLandscape ? '90vh' : 'auto';
 
         // 效果圖標容器（顯示對應圖片）
         const iconContainer = document.createElement('div');
-        iconContainer.style.width = '250px';
-        iconContainer.style.height = '250px';
-        iconContainer.style.margin = '0 auto 30px';
+        iconContainer.style.width = containerSize + 'px';
+        iconContainer.style.height = containerSize + 'px';
+        iconContainer.style.margin = isMobileLandscape ? '0 auto 15px' : '0 auto 30px';
         iconContainer.style.position = 'relative';
         iconContainer.style.display = 'flex';
         iconContainer.style.alignItems = 'center';
@@ -102,8 +117,8 @@ export class GiftBox {
         // 背景光環效果（改為脈動而非旋轉）
         const bgGlow = document.createElement('div');
         bgGlow.style.position = 'absolute';
-        bgGlow.style.width = '280px';
-        bgGlow.style.height = '280px';
+        bgGlow.style.width = glowSize + 'px';
+        bgGlow.style.height = glowSize + 'px';
         bgGlow.style.background = `radial-gradient(circle, ${effect.color}60 0%, ${effect.color}30 40%, transparent 70%)`;
         bgGlow.style.animation = 'glowPulse 2s ease-in-out infinite';
         bgGlow.style.pointerEvents = 'none';
@@ -111,8 +126,8 @@ export class GiftBox {
 
         // 圖片容器
         const icon = document.createElement('div');
-        icon.style.width = '200px';
-        icon.style.height = '200px';
+        icon.style.width = iconSize + 'px';
+        icon.style.height = iconSize + 'px';
         icon.style.position = 'relative';
         icon.style.borderRadius = '15px';
         icon.style.overflow = 'hidden';
@@ -181,8 +196,8 @@ export class GiftBox {
         // 效果名稱
         const title = document.createElement('h2');
         title.style.color = effect.color;
-        title.style.fontSize = '24px';
-        title.style.marginBottom = '20px';
+        title.style.fontSize = titleSize;
+        title.style.marginBottom = isMobileLandscape ? '10px' : '20px';
         title.style.textShadow = `0 0 10px ${effect.color}`;
         title.textContent = effect.name;
         effectDiv.appendChild(title);
@@ -190,7 +205,7 @@ export class GiftBox {
         // 效果描述
         const desc = document.createElement('p');
         desc.style.color = '#ffffff';
-        desc.style.fontSize = '14px';
+        desc.style.fontSize = descSize;
         desc.style.lineHeight = '1.5';
         desc.textContent = effect.description;
         effectDiv.appendChild(desc);
