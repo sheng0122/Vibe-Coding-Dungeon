@@ -148,8 +148,8 @@ export const BuffConfig = {
         description: '無視攻擊10秒，結束後血量全滿',
         color: '#00ff00',
         duration: 10,
-        image: 'Assets/GiftStates/invincible.png',
-        audio: 'Assets/Audio/GiftVoice/invincible.mp3'
+        image: 'public/assets/images/ui/giftbox-effects/invincible.png',
+        audio: 'public/assets/audio/voice/invincible.mp3'
     },
     [BuffTypes.SPEED]: {
         name: 'Run Don\'t walk',
@@ -157,8 +157,8 @@ export const BuffConfig = {
         color: '#00ffff',
         duration: 10,
         speedMultiplier: 2.5,
-        image: 'Assets/GiftStates/run_dont_walk.png',
-        audio: 'Assets/Audio/GiftVoice/speed.mp3'
+        image: 'public/assets/images/ui/giftbox-effects/run_dont_walk.png',
+        audio: 'public/assets/audio/voice/speed.mp3'
     },
     [BuffTypes.VAMPIRE]: {
         name: '複製貼上',
@@ -166,15 +166,15 @@ export const BuffConfig = {
         color: '#ff00ff',
         duration: 10,
         attackMultiplier: 1.5,
-        image: 'Assets/GiftStates/copy_paste.png',
-        audio: 'Assets/Audio/GiftVoice/vampire.mp3'
+        image: 'public/assets/images/ui/giftbox-effects/copy_paste.png',
+        audio: 'public/assets/audio/voice/vampire.mp3'
     },
     [BuffTypes.CURSED]: {
         name: '被祖了',
         description: '你被祖了',
         color: '#ff0000',
         duration: 0,
-        image: 'Assets/GiftStates/cursed.png',
-        audio: 'Assets/Audio/GiftVoice/cursed.mp3'
+        image: 'public/assets/images/ui/giftbox-effects/cursed.png',
+        audio: 'public/assets/audio/voice/cursed.mp3'
     }
 };

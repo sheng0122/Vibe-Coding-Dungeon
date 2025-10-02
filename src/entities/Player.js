@@ -59,7 +59,7 @@ class Player {
         // 載入攻擊動畫 (4幀)
         for (let i = 1; i <= 4; i++) {
             const img = new Image();
-            img.src = `Assets/Player/Sprites/Attack/player_attack_frame${i}.png`;
+            img.src = `public/assets/sprites/player/Attack/player_attack_frame${i}.png`;
             img.onload = () => {
                 console.log(`Loaded player attack frame ${i}`);
             };
@@ -68,10 +68,10 @@ class Player {
             };
             this.animations.attack.push(img);
         }
-        
+
         // 載入待機動畫 (只使用單一幀 idle-1.png)
         const idleImg = new Image();
-        idleImg.src = 'Assets/Player/Sprites/Idle/idle-1.png';
+        idleImg.src = 'public/assets/sprites/player/Idle/idle-1.png';
         idleImg.onload = () => {
             console.log('Loaded player idle frame');
         };
@@ -79,11 +79,11 @@ class Player {
             console.error('Failed to load player idle frame');
         };
         this.animations.idle.push(idleImg);
-        
+
         // 載入行走動畫 (6幀)
         for (let i = 1; i <= 6; i++) {
             const walkImg = new Image();
-            walkImg.src = `Assets/Player/Sprites/Walk/player_walk_frame${i}.png`;
+            walkImg.src = `public/assets/sprites/player/Walk/player_walk_frame${i}.png`;
             walkImg.onload = () => {
                 console.log(`Loaded player walk frame ${i}`);
             };

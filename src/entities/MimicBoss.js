@@ -69,7 +69,7 @@ class MimicBoss {
         // 載入待機動畫（偽裝狀態）
         this.animations.idle = [];
         const idleImg = new Image();
-        idleImg.src = 'Assets/Boss/MimicBoss/Sprites/Idle/Idle_Disguise.png';
+        idleImg.src = 'public/assets/sprites/boss/Idle/Idle_Disguise.png';
         idleImg.onload = () => {
             console.log('Loaded Boss idle disguise animation:', idleImg.width, 'x', idleImg.height);
         };
@@ -82,7 +82,7 @@ class MimicBoss {
         this.animations.awakenedIdle = [];
         for (let i = 1; i <= 2; i++) {
             const awakenedIdleImg = new Image();
-            awakenedIdleImg.src = `Assets/Boss/MimicBoss/Sprites/Awakened/Idle/awakened_idle_frame${i}.png`;
+            awakenedIdleImg.src = `public/assets/sprites/boss/Awakened/Idle/awakened_idle_frame${i}.png`;
             awakenedIdleImg.onload = () => {
                 console.log(`Loaded awakened idle frame ${i}`);
             };
@@ -95,7 +95,7 @@ class MimicBoss {
         // 載入覺醒狀態受傷動畫
         this.animations.awakenedHurt = [];
         const awakenedHurtImg = new Image();
-        awakenedHurtImg.src = 'Assets/Boss/MimicBoss/Sprites/Awakened/Hurt/awakened_hurt_frame1.png';
+        awakenedHurtImg.src = 'public/assets/sprites/boss/Awakened/Hurt/awakened_hurt_frame1.png';
         awakenedHurtImg.onload = () => {
             console.log('Loaded awakened hurt animation');
         };
@@ -108,7 +108,7 @@ class MimicBoss {
         this.animations.awakenedMovement = [];
         for (let i = 1; i <= 5; i++) {
             const img = new Image();
-            img.src = `Assets/Boss/MimicBoss/Sprites/Awakened/Movement/awakened_move_frame${i}.png`;
+            img.src = `public/assets/sprites/boss/Awakened/Movement/awakened_move_frame${i}.png`;
             img.onload = () => {
                 console.log(`Loaded awakened movement frame ${i}`);
             };
@@ -122,7 +122,7 @@ class MimicBoss {
         this.animations.idlePhase3 = [];
         for (let i = 1; i <= 6; i++) {
             const idlePhase3Img = new Image();
-            idlePhase3Img.src = `Assets/Boss/MimicBoss/Sprites/Phase3/Idle/phase3_idle_frame${i}.png`;
+            idlePhase3Img.src = `public/assets/sprites/boss/Phase3/Idle/phase3_idle_frame${i}.png`;
             idlePhase3Img.onload = () => {
                 console.log(`Loaded Phase3 idle frame ${i}`);
             };
@@ -130,7 +130,7 @@ class MimicBoss {
                 console.error(`Failed to load Phase3 idle frame ${i}`);
                 // 如果載入失敗，嘗試使用備用圖片
                 if (i === 1) {
-                    idlePhase3Img.src = 'Assets/Boss/MimicBoss/Sprites/Idle/Idle_Disguise.png';
+                    idlePhase3Img.src = 'public/assets/sprites/boss/Idle/Idle_Disguise.png';
                 }
             };
             this.animations.idlePhase3.push(idlePhase3Img);
@@ -139,7 +139,7 @@ class MimicBoss {
         // 載入7幀攻擊動畫 (從新的組織路徑)
         for (let i = 1; i <= 7; i++) {
             const img = new Image();
-            img.src = `Assets/Boss/MimicBoss/Sprites/Attack/boss_attack_frame${i}.png`;
+            img.src = `public/assets/sprites/boss/Attack/boss_attack_frame${i}.png`;
             this.animations.attack.push(img);
         }
         
@@ -147,10 +147,10 @@ class MimicBoss {
         this.animations.attackPhase3 = [];
         for (let i = 1; i <= 7; i++) {
             const img = new Image();
-            img.src = `Assets/Boss/MimicBoss/Sprites/Attack/boss_attack_phase3_frame${i}.png`;
+            img.src = `public/assets/sprites/boss/Attack/boss_attack_phase3_frame${i}.png`;
             img.onerror = () => {
                 // 如果沒有Phase3專用圖片，使用原本的
-                img.src = `Assets/Boss/MimicBoss/Sprites/Attack/boss_attack_frame${i}.png`;
+                img.src = `public/assets/sprites/boss/Attack/boss_attack_frame${i}.png`;
             };
             this.animations.attackPhase3.push(img);
         }
@@ -158,7 +158,7 @@ class MimicBoss {
         // 最後3幀作為閉合動畫 (5, 6, 7是箱子閉合的動作)
         for (let i = 5; i <= 7; i++) {
             const img = new Image();
-            img.src = `Assets/Boss/MimicBoss/Sprites/Attack/boss_attack_frame${i}.png`;
+            img.src = `public/assets/sprites/boss/Attack/boss_attack_frame${i}.png`;
             this.animations.closing.push(img);
         }
         
@@ -166,7 +166,7 @@ class MimicBoss {
         this.animations.movementPhase3 = [];
         for (let i = 1; i <= 5; i++) {
             const img = new Image();
-            img.src = `Assets/Boss/MimicBoss/Sprites/Phase3/Movement/phase3_move_frame${i}.png`;
+            img.src = `public/assets/sprites/boss/Phase3/Movement/phase3_move_frame${i}.png`;
             img.onload = () => {
                 console.log(`Loaded phase 3 movement frame ${i}`);
             };
@@ -180,7 +180,7 @@ class MimicBoss {
         this.animations.fireballBarrage = [];
         for (let i = 1; i <= 7; i++) {
             const img = new Image();
-            img.src = `Assets/Boss/MimicBoss/Sprites/Phase3/FireballBarrage/fireball_barrage_frame${i}.png`;
+            img.src = `public/assets/sprites/boss/Phase3/FireballBarrage/fireball_barrage_frame${i}.png`;
             img.onload = () => {
                 console.log(`Loaded fireball barrage frame ${i}`);
             };
@@ -194,7 +194,7 @@ class MimicBoss {
         this.animations.bite = [];
         for (let i = 1; i <= 4; i++) {
             const img = new Image();
-            img.src = `Assets/Boss/MimicBoss/Sprites/Bite/boss_bite_frame${i}.png`;
+            img.src = `public/assets/sprites/boss/Bite/boss_bite_frame${i}.png`;
             img.onload = () => {
                 console.log(`Loaded boss bite frame ${i}`);
             };
@@ -208,14 +208,14 @@ class MimicBoss {
         this.animations.transform = [];
         for (let i = 1; i <= 9; i++) {
             const img = new Image();
-            img.src = `Assets/Boss/MimicBoss/Sprites/Transform/micmic_transform_frame_${i}.png`;
+            img.src = `public/assets/sprites/boss/Transform/micmic_transform_frame_${i}.png`;
             img.onload = () => {
                 console.log(`Loaded Boss transform frame ${i}: ${img.src}, size: ${img.width}x${img.height}`);
             };
             img.onerror = () => {
                 console.error(`Failed to load Boss transform frame ${i}: ${img.src}`);
                 // 嘗試備用路徑
-                img.src = `Assets/Boss/MimicBoss/Sprites/Transform/mimic_transform_frame_${i}.png`;
+                img.src = `public/assets/sprites/boss/Transform/mimic_transform_frame_${i}.png`;
                 img.onerror = () => {
                     console.error(`Also failed backup path for frame ${i}`);
                 };
@@ -227,7 +227,7 @@ class MimicBoss {
         this.animations.death = [];
         for (let i = 1; i <= 5; i++) {
             const img = new Image();
-            img.src = `Assets/Boss/MimicBoss/Sprites/Death/death_frame${i}.png`;
+            img.src = `public/assets/sprites/boss/Death/death_frame${i}.png`;
             img.onload = () => {
                 console.log(`Loaded death animation frame ${i}`);
             };
@@ -240,7 +240,7 @@ class MimicBoss {
         // 載入第二階段受傷動畫
         this.animations.phase2Hurt = [];
         const phase2HurtImg = new Image();
-        phase2HurtImg.src = 'Assets/Boss/MimicBoss/Sprites/Phase2/Hurt/phase2_hurt_frame1.png';
+        phase2HurtImg.src = 'public/assets/sprites/boss/Phase2/Hurt/phase2_hurt_frame1.png';
         phase2HurtImg.onload = () => {
             console.log('Loaded Phase 2 hurt animation');
         };
@@ -252,7 +252,7 @@ class MimicBoss {
         // 載入第三階段受傷動畫
         this.animations.phase3Hurt = [];
         const phase3HurtImg = new Image();
-        phase3HurtImg.src = 'Assets/Boss/MimicBoss/Sprites/Phase3/Hurt/phase3_hurt_frame1.png';
+        phase3HurtImg.src = 'public/assets/sprites/boss/Phase3/Hurt/phase3_hurt_frame1.png';
         phase3HurtImg.onload = () => {
             console.log('Loaded Phase 3 hurt animation');
         };

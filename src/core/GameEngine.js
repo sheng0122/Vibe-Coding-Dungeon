@@ -32,7 +32,7 @@ export class GameEngine {
 
         // 載入背景
         this.backgroundImage = new Image();
-        this.backgroundImage.src = 'Assets/Backgrounds/castle-background.png';
+        this.backgroundImage.src = 'public/assets/images/backgrounds/castle-background.png';
 
         // 初始化 Three.js buff 特效系統
         this.initBuffEffects();

@@ -25,10 +25,10 @@ export class AudioSystem {
     // Preload gift box sounds
     preloadGiftSounds() {
         const soundFiles = {
-            'invincible': 'Assets/Audio/GiftBox/gift_invincible.mp3',
-            'speed': 'Assets/Audio/GiftBox/gift_speed.MP3',
-            'vampire': 'Assets/Audio/GiftBox/gift_vampire.MP3',
-            'cursed': 'Assets/Audio/GiftBox/gift_cursed.MP3'
+            'invincible': 'public/assets/audio/voice/gift_invincible.mp3',
+            'speed': 'public/assets/audio/voice/gift_speed.MP3',
+            'vampire': 'public/assets/audio/voice/gift_vampire.MP3',
+            'cursed': 'public/assets/audio/voice/gift_cursed.MP3'
         };
 
         for (const [key, path] of Object.entries(soundFiles)) {

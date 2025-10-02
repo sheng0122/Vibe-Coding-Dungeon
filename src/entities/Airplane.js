@@ -16,7 +16,7 @@ export class Airplane {
 
         // 載入圖片
         this.image = new Image();
-        this.image.src = 'Assets/Items/airplane.png';
+        this.image.src = 'public/assets/images/items/airplane.png';
 
         this.active = true;
 

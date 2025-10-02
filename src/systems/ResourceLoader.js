@@ -17,30 +17,30 @@ export class ResourceLoader {
         this.paths = {
             sprites: {
                 boss: {
-                    attack: 'Assets/Boss/MimicBoss/Sprites/Attack/',
-                    idle: 'Assets/Boss/MimicBoss/Sprites/Idle/',
-                    transform: 'Assets/Boss/MimicBoss/Sprites/Transform/',
+                    attack: 'public/assets/sprites/boss/Attack/',
+                    idle: 'public/assets/sprites/boss/Idle/',
+                    transform: 'public/assets/sprites/boss/Transform/',
                     awakened: {
-                        idle: 'Assets/Boss/MimicBoss/Sprites/Awakened/Idle/',
-                        hurt: 'Assets/Boss/MimicBoss/Sprites/Awakened/Hurt/',
-                        movement: 'Assets/Boss/MimicBoss/Sprites/Awakened/Movement/'
+                        idle: 'public/assets/sprites/boss/Awakened/Idle/',
+                        hurt: 'public/assets/sprites/boss/Awakened/Hurt/',
+                        movement: 'public/assets/sprites/boss/Awakened/Movement/'
                     },
                     phase3: {
-                        idle: 'Assets/Boss/MimicBoss/Sprites/Phase3/Idle/'
+                        idle: 'public/assets/sprites/boss/Phase3/Idle/'
                     }
                 },
                 player: {
-                    attack: 'Assets/Player/Sprites/Attack/',
-                    idle: 'Assets/Player/Sprites/Idle/',
-                    walk: 'Assets/Player/Sprites/Walk/'
+                    attack: 'public/assets/sprites/player/Attack/',
+                    idle: 'public/assets/sprites/player/Idle/',
+                    walk: 'public/assets/sprites/player/Walk/'
                 }
             },
-            backgrounds: 'Assets/Backgrounds/',
-            items: 'Assets/Items/',
-            giftStates: 'Assets/GiftStates/',
+            backgrounds: 'public/assets/images/backgrounds/',
+            items: 'public/assets/images/items/',
+            giftStates: 'public/assets/images/ui/giftbox-effects/',
             audio: {
-                music: 'audio/',
-                giftVoice: 'Assets/Audio/GiftVoice/'
+                music: 'public/assets/audio/bgm/',
+                giftVoice: 'public/assets/audio/voice/'
             }
         };
 
