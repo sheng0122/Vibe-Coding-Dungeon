@@ -796,11 +796,11 @@
             transform: translateY(-50%) scale(0.95);
         }
         
-        @media (max-width: 768px) and (orientation: landscape) {
+        @media (max-width: 1024px) and (orientation: landscape) and (max-height: 768px) {
             #mobileControls {
                 display: block !important;
             }
-            
+
             #gameContainer {
                 position: fixed;
                 top: 0;
@@ -813,47 +813,87 @@
                 padding: 0;
                 margin: 0;
             }
-            
+
+            /* 橫向模式的遊戲指南縮小 v3 */
+            #guideWindow {
+                max-width: 55vw !important;
+                max-height: 65vh !important;
+                padding: 15px 18px !important;
+                transform: translate(-50%, -50%) scale(0.8) !important;
+                overflow-y: auto !important;
+                z-index: 2000 !important;
+            }
+
+            #guideWindow.show {
+                transform: translate(-50%, -50%) scale(0.8) !important;
+            }
+
+            .guide-title {
+                font-size: 15px !important;
+                margin-bottom: 10px !important;
+            }
+
+            .guide-content {
+                font-size: 10px !important;
+                line-height: 1.5 !important;
+                margin-bottom: 12px !important;
+            }
+
+            .guide-controls {
+                gap: 6px !important;
+            }
+
+            .guide-controls div {
+                font-size: 9px !important;
+                padding: 5px 8px !important;
+            }
+
+            .guide-close {
+                padding: 8px 15px !important;
+                font-size: 11px !important;
+                margin-top: 12px !important;
+            }
+
             /* 橫向模式的遊戲結束畫面 */
             .extra-content {
                 margin-top: 60px !important;
                 gap: 20px !important;
             }
-            
+
             #gameOverScreen {
                 padding: 10px;
             }
-            
+
             .game-over-title {
                 margin-bottom: 15px;
             }
-            
+
             .game-over-score {
                 margin-bottom: 20px;
             }
-            
+
             #gameCanvas {
                 border: none;
                 image-rendering: pixelated;
                 image-rendering: -moz-crisp-edges;
                 image-rendering: crisp-edges;
             }
-            
+
             #gameUI {
                 font-size: 10px;
-                display: none; /* 隱藏UI避免干擾 */
+                /* 保留UI顯示 */
             }
-            
+
             .ui-panel {
                 padding: 3px 5px;
                 background: rgba(0, 0, 0, 0.7);
             }
-            
+
             .health-bar {
                 width: 80px;
                 height: 12px;
             }
-            
+
             .control-btn {
                 opacity: 0.8;
                 width: 45px;
@@ -861,13 +901,13 @@
                 font-size: 18px;
                 background: rgba(139, 105, 20, 0.6);
             }
-            
+
             .control-btn.btn-attack {
                 width: 55px;
                 height: 55px;
                 font-size: 24px;
             }
-            
+
             .control-btn:active {
                 opacity: 0.9;
             }
@@ -881,20 +921,53 @@
         
         /* 手機版遊戲結束畫面 */
         @media (max-width: 768px) {
+            /* 手機版縮小遊戲指南 */
+            #guideWindow {
+                max-width: 85vw;
+                padding: 20px 15px;
+                transform: translate(-50%, -50%) scale(0.85);
+            }
+
+            .guide-title {
+                font-size: 16px;
+                margin-bottom: 12px;
+            }
+
+            .guide-content {
+                font-size: 11px;
+                line-height: 1.6;
+                margin-bottom: 15px;
+            }
+
+            .guide-controls {
+                gap: 8px;
+            }
+
+            .guide-controls div {
+                font-size: 10px;
+                padding: 6px 10px;
+            }
+
+            .guide-close {
+                padding: 10px 20px;
+                font-size: 12px;
+                margin-top: 15px;
+            }
+
             #gameOverScreen {
                 padding: 20px;
             }
-            
+
             .game-over-title {
                 font-size: clamp(24px, 6vw, 36px);
                 margin-bottom: 20px;
             }
-            
+
             .game-over-score {
                 font-size: clamp(14px, 3vw, 18px);
                 margin-bottom: 30px;
             }
-            
+
             .restart-btn {
                 width: 100%;
                 max-width: 280px;
@@ -949,10 +1022,10 @@
 <body>
     <!-- 音效與音樂 -->
     <audio id="menuBGM" loop preload="auto">
-        <source src="audio/menu-bgm.mp3" type="audio/mpeg">
+        <source src="public/assets/audio/bgm/menu-bgm.mp3" type="audio/mpeg">
     </audio>
     <audio id="gameBGM" loop preload="auto">
-        <source src="audio/level1-bgm.mp3" type="audio/mpeg">
+        <source src="public/assets/audio/bgm/level1-bgm.mp3" type="audio/mpeg">
     </audio>
     
     <!-- 手機橫向提示 -->
