@@ -854,22 +854,36 @@
                 margin-top: 10px !important;
             }
 
-            /* 橫向模式的遊戲結束畫面 */
+            /* 橫向模式的遊戲結束畫面 v2 */
             .extra-content {
-                margin-top: 60px !important;
-                gap: 20px !important;
+                margin-top: 30px !important;
+                gap: 10px !important;
             }
 
             #gameOverScreen {
-                padding: 10px;
+                padding: 15px !important;
+                transform: scale(0.8) !important;
             }
 
             .game-over-title {
-                margin-bottom: 15px;
+                font-size: clamp(20px, 5vw, 32px) !important;
+                margin-bottom: 10px !important;
+                text-shadow:
+                    3px 3px 0 #000,
+                    -1px -1px 0 #000,
+                    1px -1px 0 #000,
+                    -1px 1px 0 #000 !important;
             }
 
             .game-over-score {
-                margin-bottom: 20px;
+                font-size: clamp(11px, 2.5vw, 16px) !important;
+                margin-bottom: 15px !important;
+            }
+
+            .restart-btn, .extra-content button {
+                padding: 8px 16px !important;
+                font-size: clamp(10px, 2.2vw, 14px) !important;
+                margin: 5px !important;
             }
 
             #gameCanvas {
