@@ -74,28 +74,13 @@ config.local.js
 docs/_build/
 docs/generated/
 
-# Unity specific (for MimicBoss Unity project)
-MimicBoss/[Ll]ibrary/
-MimicBoss/[Tt]emp/
-MimicBoss/[Oo]bj/
-MimicBoss/[Bb]uild/
-MimicBoss/[Bb]uilds/
-MimicBoss/[Ll]ogs/
-MimicBoss/[Uu]ser[Ss]ettings/
-*.pidb
-*.suo
-*.user
-*.userprefs
-
-# SuperClaude Framework (keep config but ignore cache)
-SuperClaude_Framework/cache/
-SuperClaude_Framework/temp/
-SuperClaude_Framework/logs/
+# Python server
+__pycache__/
+*.py[cod]
+*$py.class
 
 # Keep these important files
 !.gitignore
 !README.md
-!CLAUDE.md
 !index.html
-!Assets/**
-!audio/**
+!package.json

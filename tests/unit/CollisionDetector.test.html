@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollisionDetector Tests</title>
+    <link rel="stylesheet" href="../test-styles.css">
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 CollisionDetector 測試</h1>
+        <div class="subtitle">AABB 碰撞檢測系統</div>
+    </div>
+
+    <div id="test-summary">
+        <div class="loading">執行測試中</div>
+    </div>
+
+    <div id="test-results"></div>
+
+    <div class="controls">
+        <button class="btn" onclick="location.reload()">🔄 重新執行</button>
+        <button class="btn secondary" onclick="history.back()">← 返回</button>
+    </div>
+
+    <script src="../test-framework.js"></script>
+    <script>
+        const test = new TestFramework();
+
+        // 先建立簡單的碰撞檢測模組（從 index.html 提取）
+        class CollisionDetector {
+            /**
+             * AABB (Axis-Aligned Bounding Box) 碰撞檢測
+             * @param {Object} a - 物體A {x, y, width, height}
+             * @param {Object} b - 物體B {x, y, width, height}
+             * @returns {boolean} 是否發生碰撞
+             */
+            static isColliding(a, b) {
+                return a.x < b.x + b.width &&
+                       a.x + a.width > b.x &&
+                       a.y < b.y + b.height &&
+                       a.y + a.height > b.y;
+            }
+
+            /**
+             * 點與矩形碰撞檢測
+             */
+            static pointInRect(px, py, rect) {
+                return px >= rect.x &&
+                       px <= rect.x + rect.width &&
+                       py >= rect.y &&
+                       py <= rect.y + rect.height;
+            }
+
+            /**
+             * 圓形碰撞檢測
+             */
+            static circleCollision(a, b) {
+                const dx = a.x - b.x;
+                const dy = a.y - b.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                return distance < a.radius + b.radius;
+            }
+
+            /**
+             * 計算兩個矩形的重疊面積
+             */
+            static getOverlapArea(a, b) {
+                const xOverlap = Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x));
+                const yOverlap = Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y));
+                return xOverlap * yOverlap;
+            }
+        }
+
+        // ============ 測試套件 ============
+
+        test.describe('AABB Collision Detection', () => {
+            test.it('應該檢測到完全重疊', () => {
+                const a = { x: 0, y: 0, width: 50, height: 50 };
+                const b = { x: 0, y: 0, width: 50, height: 50 };
+                Assert.true(CollisionDetector.isColliding(a, b));
+            });
+
+            test.it('應該檢測到部分重疊', () => {
+                const a = { x: 0, y: 0, width: 50, height: 50 };
+                const b = { x: 25, y: 25, width: 50, height: 50 };
+                Assert.true(CollisionDetector.isColliding(a, b));
+            });
+
+            test.it('應該檢測到邊緣接觸', () => {
+                const a = { x: 0, y: 0, width: 50, height: 50 };
+                const b = { x: 50, y: 0, width: 50, height: 50 };
+                // AABB 在邊緣接觸時不應該判定為碰撞（< 而非 <=）
+                Assert.false(CollisionDetector.isColliding(a, b));
+            });
+
+            test.it('應該檢測到完全不重疊', () => {
+                const a = { x: 0, y: 0, width: 50, height: 50 };
+                const b = { x: 100, y: 100, width: 50, height: 50 };
+                Assert.false(CollisionDetector.isColliding(a, b));
+            });
+
+            test.it('應該處理不同尺寸的物體', () => {
+                const player = { x: 100, y: 200, width: 96, height: 96 };
+                const boss = { x: 120, y: 220, width: 128, height: 128 };
+                Assert.true(CollisionDetector.isColliding(player, boss));
+            });
+
+            test.it('應該正確處理移動後的碰撞', () => {
+                const a = { x: 0, y: 0, width: 50, height: 50 };
+                const b = { x: 100, y: 0, width: 50, height: 50 };
+
+                Assert.false(CollisionDetector.isColliding(a, b), 'Initial: should not collide');
+
+                // 模擬 b 向左移動
+                b.x = 40;
+                Assert.true(CollisionDetector.isColliding(a, b), 'After move: should collide');
+            });
+        });
+
+        test.describe('Point in Rectangle Detection', () => {
+            test.it('應該檢測到點在矩形內部', () => {
+                const rect = { x: 0, y: 0, width: 100, height: 100 };
+                Assert.true(CollisionDetector.pointInRect(50, 50, rect));
+            });
+
+            test.it('應該檢測到點在矩形邊界', () => {
+                const rect = { x: 0, y: 0, width: 100, height: 100 };
+                Assert.true(CollisionDetector.pointInRect(0, 0, rect));
+                Assert.true(CollisionDetector.pointInRect(100, 100, rect));
+            });
+
+            test.it('應該檢測到點在矩形外部', () => {
+                const rect = { x: 0, y: 0, width: 100, height: 100 };
+                Assert.false(CollisionDetector.pointInRect(150, 50, rect));
+                Assert.false(CollisionDetector.pointInRect(50, 150, rect));
+            });
+        });
+
+        test.describe('Circle Collision Detection', () => {
+            test.it('應該檢測到圓形完全重疊', () => {
+                const a = { x: 0, y: 0, radius: 50 };
+                const b = { x: 0, y: 0, radius: 50 };
+                Assert.true(CollisionDetector.circleCollision(a, b));
+            });
+
+            test.it('應該檢測到圓形部分重疊', () => {
+                const a = { x: 0, y: 0, radius: 50 };
+                const b = { x: 60, y: 0, radius: 50 };
+                Assert.true(CollisionDetector.circleCollision(a, b));
+            });
+
+            test.it('應該檢測到圓形不重疊', () => {
+                const a = { x: 0, y: 0, radius: 50 };
+                const b = { x: 200, y: 0, radius: 50 };
+                Assert.false(CollisionDetector.circleCollision(a, b));
+            });
+        });
+
+        test.describe('Overlap Area Calculation', () => {
+            test.it('應該計算完全重疊面積', () => {
+                const a = { x: 0, y: 0, width: 50, height: 50 };
+                const b = { x: 0, y: 0, width: 50, height: 50 };
+                const area = CollisionDetector.getOverlapArea(a, b);
+                Assert.equal(area, 2500, '完全重疊面積應為 50*50=2500');
+            });
+
+            test.it('應該計算部分重疊面積', () => {
+                const a = { x: 0, y: 0, width: 50, height: 50 };
+                const b = { x: 25, y: 25, width: 50, height: 50 };
+                const area = CollisionDetector.getOverlapArea(a, b);
+                Assert.equal(area, 625, '部分重疊面積應為 25*25=625');
+            });
+
+            test.it('應該計算零重疊面積', () => {
+                const a = { x: 0, y: 0, width: 50, height: 50 };
+                const b = { x: 100, y: 100, width: 50, height: 50 };
+                const area = CollisionDetector.getOverlapArea(a, b);
+                Assert.equal(area, 0, '無重疊時面積應為 0');
+            });
+        });
+
+        test.describe('Game Scenario Tests', () => {
+            test.it('玩家攻擊應該命中 Boss', () => {
+                const player = { x: 150, y: 250, width: 96, height: 96 };
+                const boss = { x: 250, y: 250, width: 128, height: 128 };
+
+                // 玩家攻擊範圍
+                const attackRange = {
+                    x: player.x + (player.facing === 1 ? player.width : -100),
+                    y: player.y,
+                    width: 100,
+                    height: player.height
+                };
+
+                // 假設玩家面向右
+                player.facing = 1;
+                attackRange.x = player.x + player.width;
+
+                Assert.true(CollisionDetector.isColliding(attackRange, boss));
+            });
+
+            test.it('禮盒應該被玩家拾取', () => {
+                const player = { x: 100, y: 200, width: 96, height: 96 };
+                const giftBox = { x: 120, y: 220, width: 50, height: 50 };
+
+                Assert.true(CollisionDetector.isColliding(player, giftBox));
+            });
+
+            test.it('投射物應該命中玩家', () => {
+                const projectile = { x: 100, y: 100, radius: 10 };
+                const player = { x: 95, y: 95, radius: 48 }; // 96/2 = 48
+
+                Assert.true(CollisionDetector.circleCollision(projectile, player));
+            });
+        });
+
+        // 顯示測試結果
+        test.showSummary();
+    </script>
+</body>
+</html>
